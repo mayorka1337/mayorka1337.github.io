@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistique : les bases et le chapitre 1 expliqués simplement</title>
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--text:#1d1d1b;--text2:#5b5b56;--accent:#2a72d4;--muted:#c3c3b7;--axis:#9b9b93;--grid:#dfdfd8;--card:#f6f6f2;--border:#e2e2db}
+@media (prefers-color-scheme:dark){:root{--bg:#191918;--text:#ecece8;--text2:#a8a8a1;--accent:#6ea6f7;--muted:#66665f;--axis:#8b8b85;--grid:#3a3a37;--card:#222221;--border:#383835}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 20px 96px}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 .35em}
+.sub{color:var(--text2);margin:0 0 1.2em;font-size:.95rem}
+h2{font-size:1.42rem;line-height:1.3;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--border);scroll-margin-top:14px}
+h3{font-size:1.16rem;line-height:1.35;margin:1.9em 0 .5em;scroll-margin-top:14px}
+p,li{overflow-wrap:break-word}
+li{margin:.25em 0}
+strong{font-weight:650}
+a{color:var(--accent)}
+.table-wrap{overflow-x:auto;margin:1.1em 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:.55em .8em;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:var(--card);font-weight:650}
+tr:last-child td{border-bottom:0}
+.math-block{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.3em 2.4em;margin:1.1em 0;padding:.8em 1em;background:var(--card);border-radius:10px;overflow-x:auto}
+.math-item{max-width:100%;overflow-x:auto}
+math{font-size:1.15em}
+.math-item math{margin:.2em 0}
+figure.fig{margin:1.5em 0;padding:14px;border:1px solid var(--border);border-radius:12px}
+figure.fig svg{display:block;width:100%;height:auto;font-family:inherit}
+.svg-wrap{cursor:zoom-in}
+figure.fig.zoom .svg-wrap{overflow-x:auto;cursor:zoom-out}
+figure.fig.zoom svg{width:760px;max-width:none}
+.hint{display:none}
+figcaption{color:var(--text2);font-size:.85rem;margin-top:.7em}
+details.toc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.75em 1.1em;margin:0 0 1.6em}
+details.toc summary{cursor:pointer;font-weight:650}
+details.toc ol{margin:.5em 0 .2em;padding-left:1.35em}
+details.toc ol ol{margin:.15em 0 .3em;font-size:.95em}
+details.toc a{color:var(--text);text-decoration:none}
+details.toc a:hover{text-decoration:underline}
+.top-link{position:fixed;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:1.15rem;opacity:.85}
+footer{color:var(--text2);font-size:.85rem;margin-top:3em;padding-top:1em;border-top:1px solid var(--border)}
+@media (max-width:520px){body{font-size:16px}main{padding:18px 14px 84px}h1{font-size:1.45rem}h2{font-size:1.25rem}h3{font-size:1.08rem}figure.fig{padding:8px}th,td{padding:.5em .6em}.math-block{padding:.6em .5em;gap:.2em 1.4em}math{font-size:1.05em}.hint{display:inline}}
+@media print{.top-link{display:none}details.toc{display:none}body{font-size:11.5pt}figure,.math-block,.table-wrap,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header id="top">
+<h1>Statistique : les bases et le chapitre 1 expliqués simplement</h1>
+<p class="sub">Fiche de révision · cours de statistique inférentielle · 23 novembre 2026</p>
+</header>
+<details class="toc">
+<summary>Sommaire</summary>
+<ol><li><a href="#lidee-generale">L'idée générale</a></li><li><a href="#les-mots-de-base">Les mots de base</a></li><li><a href="#ranger-les-donnees-effectifs-frequences-cumuls">Ranger les données : effectifs, fréquences, cumuls</a></li><li><a href="#resumer-une-serie-le-centre">Résumer une série : le centre</a></li><li><a href="#mesurer-letalement">Mesurer l'étalement</a></li><li><a href="#quatre-outils-qui-reviennent-tout-le-temps">Quatre outils qui reviennent tout le temps</a></li><li><a href="#chapitre-1-lois-de-probabilites-usuelles">Chapitre 1 : lois de probabilités usuelles</a><ol><li><a href="#avant-le-chapitre-pourquoi-et-comment-on-echantillonne">Avant le chapitre : pourquoi et comment on échantillonne</a></li><li><a href="#le-vocabulaire-du-hasard">Le vocabulaire du hasard</a></li><li><a href="#variable-aleatoire-et-loi-de-probabilite">Variable aléatoire et loi de probabilité</a></li><li><a href="#fonction-de-repartition-et-densite">Fonction de répartition et densité</a></li><li><a href="#esperance-variance-et-ecart-type-dune-variable-aleatoire">Espérance, variance et écart type d'une variable aléatoire</a></li><li><a href="#lois-discretes-bernoulli-binomiale-poisson">Lois discrètes : Bernoulli, binomiale, Poisson</a></li><li><a href="#loi-uniforme-et-loi-normale">Loi uniforme et loi normale</a></li><li><a href="#khi-deux-student-fisher-les-lois-fabriquees-a-partir-de-la-normale">Khi-deux, Student, Fisher : les lois fabriquées à partir de la normale</a></li><li><a href="#approximations-quand-remplacer-une-loi-par-une-autre">Approximations : quand remplacer une loi par une autre</a></li><li><a href="#la-carte-des-lois">La carte des lois</a></li></ol></li></ol>
+</details>
+<h2 id="lidee-generale">L'idée générale</h2>
+<p>La statistique sert à comprendre un grand groupe à partir de chiffres. Elle a deux étages.</p>
+<ul>
+<li><strong>La statistique descriptive</strong> décrit ce qu'on a sous les yeux : on range les données, on les résume (moyenne, écart type…) et on les dessine. On parle seulement des données qu'on a.</li>
+<li><strong>La statistique inférentielle</strong> (ton cours) fait un pari raisonné : à partir d'un petit groupe observé, l'échantillon, elle tire des conclusions sur le grand groupe, la population, en mesurant le risque de se tromper.</li>
+</ul>
+<p>Une image : pour savoir si une marmite de soupe est assez salée, tu ne la bois pas en entier. Tu goûtes une cuillère (l'échantillon) et tu conclus pour toute la marmite (la population). La statistique inférentielle dit à quel point ta cuillère est fiable.</p>
+<p>Pour faire ce pari, il faut un outil qui décrit le hasard : ce sont les <strong>probabilités</strong> et les <strong>lois de probabilité</strong>, le sujet du chapitre 1. Le plan du cours suit cette logique :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chapitre</th>
+<th>La question, en langage simple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Lois de probabilités usuelles</td>
+<td>Quels « modèles de hasard » existent ?</td>
+</tr>
+<tr>
+<td>2. Échantillonnage</td>
+<td>Si je tire un échantillon au hasard, comment sa moyenne peut-elle varier ?</td>
+</tr>
+<tr>
+<td>3. Estimation</td>
+<td>Que vaut probablement la vraie moyenne (ou proportion) de la population ?</td>
+</tr>
+<tr>
+<td>4 à 6. Tests d'hypothèses</td>
+<td>Une différence observée est-elle réelle ou due au hasard ? (1, 2, puis plus de 2 groupes)</td>
+</tr>
+<tr>
+<td>7. Tests non paramétriques</td>
+<td>Comment tester quand les données ne suivent pas une loi connue ?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="les-mots-de-base">Les mots de base</h2>
+<ul>
+<li><strong>Population</strong> : tout le groupe qui nous intéresse. Exemple : tous les étudiants de l'école.</li>
+<li><strong>Individu</strong> : un élément de la population, ici un étudiant.</li>
+<li><strong>Échantillon</strong> : la partie de la population qu'on observe vraiment, par exemple 50 étudiants interrogés. Sa taille se note n.</li>
+<li><strong>Variable</strong> (ou caractère) : ce qu'on mesure sur chaque individu, comme l'âge, la note ou la ville.</li>
+</ul>
+<p>Les variables n'ont pas toutes la même nature, et c'est leur type qui décide des outils à utiliser :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>L'idée</th>
+<th>Exemples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qualitative</td>
+<td>Une catégorie, pas un nombre</td>
+<td>Ville, filière, oui/non</td>
+</tr>
+<tr>
+<td>Quantitative discrète</td>
+<td>Un nombre qu'on <strong>compte</strong> : des valeurs isolées (0, 1, 2…)</td>
+<td>Nombre d'enfants, nombre de clients</td>
+</tr>
+<tr>
+<td>Quantitative continue</td>
+<td>Un nombre qu'on <strong>mesure</strong> : toutes les valeurs d'un intervalle sont possibles</td>
+<td>Taille, temps d'attente, salaire</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cette différence discrète / continue revient au chapitre 1, avec les lois discrètes et les lois continues.</p>
+<p><strong>La distinction la plus importante du cours : paramètre ou statistique.</strong> Un paramètre décrit la population : il existe, mais on ne le connaît pas. Une statistique décrit l'échantillon : on la calcule.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ce qu'on mesure</th>
+<th>Dans la population (inconnu)</th>
+<th>Dans l'échantillon (calculé)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moyenne</td>
+<td>μ (mu)</td>
+<td>x̄ (x barre)</td>
+</tr>
+<tr>
+<td>Écart type</td>
+<td>σ (sigma)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>Proportion</td>
+<td>p</td>
+<td>f</td>
+</tr>
+</tbody>
+</table></div>
+<p>Astuce : lettres grecques = population, ce qu'on cherche ; lettres latines = échantillon, ce qu'on calcule. Tout le cours consiste à utiliser x̄, S et f pour deviner ou tester μ, σ et p.</p>
+<p>Si tu prends un autre échantillon, x̄ change : la moyenne d'un échantillon dépend du hasard du tirage. C'est exactement ce qu'étudie le chapitre 2.</p>
+<h2 id="ranger-les-donnees-effectifs-frequences-cumuls">Ranger les données : effectifs, fréquences, cumuls</h2>
+<p>Exemple : on demande à 20 étudiants combien ils ont de frères et sœurs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Valeur xᵢ</th>
+<th>Effectif nᵢ</th>
+<th>Fréquence fᵢ</th>
+<th>Fréquence cumulée Fᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>3</td>
+<td>0,15</td>
+<td>0,15</td>
+</tr>
+<tr>
+<td>1</td>
+<td>7</td>
+<td>0,35</td>
+<td>0,50</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>0,30</td>
+<td>0,80</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>0,15</td>
+<td>0,95</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>0,05</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>20</strong></td>
+<td><strong>1</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Effectif nᵢ</strong> : combien d'individus ont cette valeur. Ici, 7 étudiants ont 1 frère ou sœur.</li>
+<li><strong>Fréquence fᵢ = nᵢ / n</strong> : la part du total. 7 / 20 = 0,35, soit 35 %. Une fréquence est toujours entre 0 et 1, et la somme des fréquences fait 1.</li>
+<li><strong>Fréquence cumulée Fᵢ</strong> : la part des individus qui ont <strong>au plus</strong> cette valeur. Pour la valeur 2, F = 0,80 : 80 % des étudiants ont au plus 2 frères et sœurs. Elle monte de 0 à 1 comme un escalier.</li>
+</ul>
+<p>Retiens bien cet escalier : au chapitre 1, la <strong>fonction de répartition</strong> F(x) = P(X ≤ x) est la même idée avec des probabilités. Au chapitre 7, le test de Kolmogorov compare l'escalier observé à une courbe théorique.</p>
+<p><strong>Données en classes.</strong> Pour une variable continue (tailles, salaires), on regroupe les valeurs en intervalles appelés classes, par exemple [160 ; 170[. Dans les calculs, chaque classe est représentée par son <strong>centre</strong> : (160 + 170) / 2 = 165.</p>
+<p><strong>Les graphiques.</strong></p>
+<ul>
+<li>Diagramme en bâtons (variable discrète) : un bâton par valeur, de hauteur l'effectif ou la fréquence.</li>
+<li>Histogramme (variable continue) : des rectangles collés, un par classe. Il montre la <strong>forme</strong> des données : une cloche symétrique, une longue queue d'un côté…</li>
+<li>Diagramme circulaire ou en barres (variable qualitative).</li>
+</ul>
+<p>La forme compte beaucoup dans ce cours : plusieurs méthodes des chapitres 3 à 6 supposent des données en forme de cloche (loi normale), et le chapitre 7 sert quand ce n'est pas le cas.</p>
+<p><strong>Tableau d'effectifs à double entrée.</strong> Quand on croise deux variables qualitatives (par exemple la filière et la réussite à l'examen), on range les effectifs dans un tableau à double entrée. Le test du khi-deux (chapitre 6) compare ces effectifs observés aux effectifs qu'on attendrait si le hasard seul jouait.</p>
+<h2 id="resumer-une-serie-le-centre">Résumer une série : le centre</h2>
+<p>Pour résumer une série par un seul nombre « central », il y a trois choix, chacun avec son idée.</p>
+<p><strong>Moyenne x̄</strong> : si on partageait le total équitablement, chacun aurait x̄. Image : c'est le point d'équilibre d'une règle sur laquelle on poserait les valeurs comme des poids.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow></math></div></div>
+<p>Quand les valeurs sont dans un tableau d'effectifs, on fait une moyenne <strong>pondérée</strong> par les fréquences. Avec les frères et sœurs : 0 × 0,15 + 1 × 0,35 + 2 × 0,30 + 3 × 0,15 + 4 × 0,05 = <strong>1,6</strong>.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi></mrow></munder><msub><mi>f</mi><mi>i</mi></msub><mspace width="0.167em" /><msub><mi>x</mi><mi>i</mi></msub></mrow></math></div></div>
+<p>Garde cette formule en tête : l'<strong>espérance</strong> du chapitre 1, E(X) = Σ xᵢ P(X = xᵢ), est exactement la même, avec des probabilités à la place des fréquences.</p>
+<p><strong>Médiane Me</strong> : la valeur du milieu quand on range les données ; la moitié des valeurs est en dessous, l'autre moitié au-dessus. Exemple, temps de trajet de 5 amis : 10, 12, 15, 18, 45 min. Médiane = 15 (la 3ᵉ valeur) et moyenne = 100 / 5 = 20. Le seul trajet de 45 min tire la moyenne vers le haut, pas la médiane : la moyenne est sensible aux valeurs extrêmes.</p>
+<p><strong>Mode</strong> : la valeur la plus fréquente. Avec les frères et sœurs, le mode est 1 (7 étudiants).</p>
+<p><strong>Quartiles et quantiles.</strong> Les quartiles coupent la série rangée en 4 parts égales : 25 % des valeurs sous Q₁, 50 % sous la médiane Q₂, 75 % sous Q₃. Plus généralement, le <strong>quantile d'ordre α</strong> est la valeur sous laquelle se trouve une proportion α des données. Avec les frères et sœurs, Q₁ = 1 et Q₃ = 2 : ce sont les premières valeurs où la fréquence cumulée atteint 0,25 puis 0,75.</p>
+<p>Les quantiles reviennent sans arrêt dans le cours : les nombres qu'on lit dans les tables, comme 1,96 pour la loi normale, sont des quantiles de lois de probabilité. Dans tes slides, qnorm(.75, mean=10, sd=2) donne le 3ᵉ quartile de la loi N(10, 2).</p>
+<h2 id="mesurer-letalement">Mesurer l'étalement</h2>
+<p>Deux classes ont la même moyenne, 10/20, mais pas du tout le même profil :</p>
+<ul>
+<li>Classe A : 9, 10, 10, 11. Tout le monde est proche de 10.</li>
+<li>Classe B : 2, 6, 14, 18. Les notes sont très dispersées.</li>
+</ul>
+<p>La moyenne ne voit pas la différence : il faut un nombre qui mesure l'étalement.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Classe A</th>
+<th>Classe B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moyenne</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Étendue (max − min)</td>
+<td>2</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Variance</td>
+<td>0,5</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Écart type</td>
+<td>≈ 0,71</td>
+<td>≈ 6,32</td>
+</tr>
+<tr>
+<td>Coefficient de variation</td>
+<td>≈ 7 %</td>
+<td>≈ 63 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Étendue</strong> : max − min. Simple, mais elle ne regarde que les deux valeurs extrêmes.</p>
+<p><strong>Variance</strong> : la moyenne des carrés des écarts à la moyenne. Classe B : écarts −8, −4, 4, 8 ; carrés 64, 16, 16, 64 ; moyenne 160 / 4 = 40. On met au carré parce que les écarts positifs et négatifs s'annuleraient : leur somme fait toujours 0.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>S</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div></div>
+<p><strong>Écart type</strong> : la racine carrée de la variance, pour revenir dans l'unité des données (des points, pas des points²). C'est l'écart « typique » entre une valeur et la moyenne : dans la classe B, une note s'écarte en général d'environ 6 points de 10.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><msqrt><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow></msqrt></mrow></math></div></div>
+<p><strong>Coefficient de variation</strong> : CV = S / x̄, l'écart type comparé à la moyenne, en %. Il permet de comparer l'étalement de séries d'unités ou de tailles différentes.</p>
+<p><strong>Variance corrigée (chapitre 3)</strong> : quand on veut <strong>deviner</strong> la variance de la population à partir d'un échantillon, on divise par n − 1 au lieu de n.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>S</mi><mi>c</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><mspace width="0.167em" /><msup><mi>S</mi><mn>2</mn></msup></mrow></math></div><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>S</mi><mi>c</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div></div>
+<p>Pourquoi ? Les valeurs d'un échantillon sont toujours un peu plus proches de <strong>leur propre</strong> moyenne x̄ que de la vraie moyenne μ, puisque x̄ est calculée à partir d'elles. S² sous-estime donc un peu la vraie variance, et diviser par un nombre un peu plus petit, n − 1, corrige ce défaut en moyenne. Classe B vue comme un échantillon : S²c = 160 / 3 ≈ 53,3.</p>
+<h2 id="quatre-outils-qui-reviennent-tout-le-temps">Quatre outils qui reviennent tout le temps</h2>
+<p><strong>1. Centrer-réduire (le score z).</strong> On transforme une valeur en « nombre d'écarts types au-dessus ou en dessous de la moyenne ».</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>z</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>x</mi><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow><mrow><mi>S</mi></mrow></mfrac></mrow></math></div></div>
+<p>Exemple : tu as 15 en maths (moyenne de la classe 12, écart type 2) et 14 en physique (moyenne 10, écart type 2). En maths, z = (15 − 12) / 2 = 1,5 ; en physique, z = (14 − 10) / 2 = 2. Ta note de physique est relativement meilleure, même si elle est plus basse.</p>
+<p>Dans le cours : au chapitre 1, Z = (X − μ) / σ transforme n'importe quelle loi normale en loi N(0, 1), celle qui a une table. Aux chapitres 3 à 5, la statistique de test (le « rapport critique ») est très souvent un score de ce type.</p>
+<p><strong>2. Une proportion est une moyenne de 0 et de 1.</strong> Code « oui » = 1 et « non » = 0. Pour 5 réponses oui, non, oui, oui, non : (1 + 0 + 1 + 1 + 0) / 5 = 0,6, soit 60 % de oui. C'est le lien entre la loi de Bernoulli (chapitre 1) et l'estimation d'une proportion (chapitres 2 et 3).</p>
+<p><strong>3. Les rangs.</strong> On classe les valeurs de la plus petite à la plus grande et on remplace chaque valeur par sa place : 1ᵉʳ, 2ᵉ, 3ᵉ… En cas d'égalité, chacun reçoit la moyenne des places.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Valeur</th>
+<th>12</th>
+<th>7</th>
+<th>15</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rang</td>
+<td>3</td>
+<td>1,5</td>
+<td>4</td>
+<td>1,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les deux 7 se partagent les places 1 et 2, d'où 1,5 chacun. Le rang de la plus grande valeur reste 4, qu'elle vaille 15 ou 1 000 : les rangs sont insensibles aux valeurs extrêmes. Les tests non paramétriques du chapitre 7 (Wilcoxon, Mann-Whitney, Kruskal-Wallis) travaillent sur les rangs.</p>
+<p><strong>4. Séparer la variabilité « inter » et « intra ».</strong> Imagine les notes de trois classes. Si les notes diffèrent, c'est pour deux raisons : la classe elle-même (variabilité <strong>inter</strong>, entre les groupes) et les différences entre élèves d'une même classe (variabilité <strong>intra</strong>, à l'intérieur des groupes). Si la part inter est grande devant la part intra, les classes sont vraiment différentes. C'est le principe de l'analyse de la variance (ANOVA) du chapitre 6 : son rapport critique est inter / intra, comparé à la loi de Fisher du chapitre 1.</p>
+<h2 id="chapitre-1-lois-de-probabilites-usuelles">Chapitre 1 : lois de probabilités usuelles</h2>
+<p>Le chapitre 1 fournit les « modèles de hasard » dont tout le reste du cours a besoin. On le suit dans l'ordre de tes slides, en commençant par l'introduction du cours.</p>
+<h3 id="avant-le-chapitre-pourquoi-et-comment-on-echantillonne">Avant le chapitre : pourquoi et comment on échantillonne</h3>
+<p>On interroge un échantillon plutôt que toute la population pour quatre raisons, données dans l'introduction de tes slides :</p>
+<ol>
+<li>Il est impossible de connaître toute la population (tous les futurs clients, tous les poissons d'un lac…).</li>
+<li>Tout recueillir et tout traiter prendrait trop de temps.</li>
+<li>Ce serait trop cher.</li>
+<li>Certains tests détruisent l'objet : pour tester la solidité d'une voiture (crash test), on la casse. On ne peut pas casser toute la production !</li>
+</ol>
+<p>Le but est de choisir une partie qui ressemble le plus possible à la population, comme une cuillère qui a bien le goût de toute la soupe, à condition d'avoir bien mélangé.</p>
+<p>Les slides montrent sept méthodes. Les deux premières sont <strong>non probabilistes</strong> (le hasard ne décide pas qui est choisi), les cinq autres sont <strong>probabilistes</strong> (le hasard décide).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Comment on choisit</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Échantillon de circonstance</td>
+<td>Les personnes disponibles, sous la main</td>
+<td>Interroger les passants devant l'école</td>
+</tr>
+<tr>
+<td>Échantillon par quota</td>
+<td>On respecte des proportions connues, mais on choisit librement les personnes</td>
+<td>Un sondeur qui doit trouver 10 hommes et 10 femmes</td>
+</tr>
+<tr>
+<td>Aléatoire simple</td>
+<td>Chaque individu a la même chance d'être tiré</td>
+<td>Tirer des noms dans un chapeau</td>
+</tr>
+<tr>
+<td>Systématique</td>
+<td>On prend un individu tous les k dans une liste</td>
+<td>Un étudiant sur 10 dans la liste d'appel</td>
+</tr>
+<tr>
+<td>Stratifié</td>
+<td>On découpe la population en groupes (strates), puis on tire au hasard <strong>dans chaque</strong> groupe</td>
+<td>Quelques étudiants tirés au hasard dans chaque filière</td>
+</tr>
+<tr>
+<td>Par grappes</td>
+<td>On tire au hasard <strong>quelques groupes entiers</strong> et on garde tout le groupe</td>
+<td>Tirer 3 classes et interroger tous leurs élèves</td>
+</tr>
+<tr>
+<td>À plusieurs degrés</td>
+<td>On tire au hasard en plusieurs étapes</td>
+<td>Tirer des villes, puis des quartiers, puis des familles</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le piège classique : stratifié = <strong>un peu de chaque</strong> groupe ; par grappes = <strong>tout</strong> de quelques groupes.</p>
+<p>Pourquoi c'est important : les formules des chapitres 2 à 7 supposent un échantillon tiré au hasard, en général aléatoire simple. C'est le hasard du tirage qui permet de calculer le risque de se tromper ; avec un échantillon de circonstance, aucune formule ne peut le mesurer.</p>
+<h3 id="le-vocabulaire-du-hasard">Le vocabulaire du hasard</h3>
+<ul>
+<li><strong>Expérience aléatoire</strong> : une action dont on connaît les résultats possibles, mais pas celui qui va sortir. Lancer deux dés, tirer une carte.</li>
+<li><strong>Issue</strong> (ou événement élémentaire) : un résultat possible. Avec deux dés : (3 ; 5), c'est-à-dire 3 sur le premier dé et 5 sur le second.</li>
+<li><strong>Univers Ω</strong> (oméga) : la liste de toutes les issues. Avec deux dés, 6 × 6 = 36 issues.</li>
+<li><strong>Événement</strong> : un groupe d'issues, décrit par une phrase. « La somme fait 7 » = {(1;6), (2;5), (3;4), (4;3), (5;2), (6;1)}, soit 6 issues.</li>
+</ul>
+<p>Une probabilité est toujours entre 0 (impossible) et 1 (certain). Tes slides en distinguent trois types :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>L'idée</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Théorique</td>
+<td>Cas favorables / cas possibles, quand toutes les issues ont la même chance</td>
+<td>P(somme = 7) = 6 / 36 = 1/6</td>
+</tr>
+<tr>
+<td>Fréquentielle (expérimentale)</td>
+<td>On répète l'expérience beaucoup de fois et on calcule la fréquence observée</td>
+<td>Lancer 1 000 fois les dés et compter les 7 : environ 167</td>
+</tr>
+<tr>
+<td>Subjective</td>
+<td>Un avis, un jugement, sans calcul ni expérience</td>
+<td>« J'ai 70 % de chances d'avoir 16/20 »</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le lien entre les deux premières est essentiel : plus on répète l'expérience, plus la fréquence observée se rapproche de la probabilité théorique (c'est la loi des grands nombres). C'est le pont entre la statistique, qui calcule des fréquences, et les probabilités.</p>
+<h3 id="variable-aleatoire-et-loi-de-probabilite">Variable aléatoire et loi de probabilité</h3>
+<p><strong>Variable aléatoire.</strong> C'est un nombre qui dépend du hasard ; plus précisément, une règle qui associe un nombre à chaque issue. Avec deux dés, X = « la somme des deux dés » : l'issue (3 ; 5) donne X = 8.</p>
+<p>Notation : la majuscule X désigne la variable, avant le lancer ; la minuscule x une valeur obtenue, après le lancer. On écrit P(X = 8) pour « la probabilité que la somme fasse 8 ». Sur la même expérience, on peut définir plusieurs variables : la somme, le plus grand des deux dés, le nombre de 6…</p>
+<p><strong>Loi de probabilité.</strong> C'est la liste de toutes les valeurs possibles de X, avec la probabilité de chacune. C'est l'équivalent du tableau des fréquences de la statistique descriptive, mais pour le hasard « en théorie ».</p>
+<figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 760 340" role="img" aria-label="La somme 7 est la plus probable : 6 chances sur 36" font-size="14"><text x="20" y="30" font-size="19" font-weight="600" style="fill:var(--text)">La somme 7 est la plus probable : 6 chances sur 36</text><text x="20" y="54" style="fill:var(--text2)">Loi de probabilité de X = somme de deux dés (36 issues équiprobables)</text><rect x="71.6" y="248.3" width="37.8" height="31.7" rx="4" style="fill:var(--muted)"><title>P(X = 2) = 1/36 ≈ 0,028</title></rect><text x="90.5" y="240.3" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">1/36</text><text x="90.5" y="302" text-anchor="middle" style="fill:var(--text)">2</text><rect x="132.5" y="216.7" width="37.8" height="63.3" rx="4" style="fill:var(--muted)"><title>P(X = 3) = 2/36 ≈ 0,056</title></rect><text x="151.4" y="208.7" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">2/36</text><text x="151.4" y="302" text-anchor="middle" style="fill:var(--text)">3</text><rect x="193.4" y="185.0" width="37.8" height="95.0" rx="4" style="fill:var(--muted)"><title>P(X = 4) = 3/36 ≈ 0,083</title></rect><text x="212.3" y="177.0" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">3/36</text><text x="212.3" y="302" text-anchor="middle" style="fill:var(--text)">4</text><rect x="254.3" y="153.3" width="37.8" height="126.7" rx="4" style="fill:var(--muted)"><title>P(X = 5) = 4/36 ≈ 0,111</title></rect><text x="273.2" y="145.3" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">4/36</text><text x="273.2" y="302" text-anchor="middle" style="fill:var(--text)">5</text><rect x="315.2" y="121.7" width="37.8" height="158.3" rx="4" style="fill:var(--muted)"><title>P(X = 6) = 5/36 ≈ 0,139</title></rect><text x="334.1" y="113.7" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">5/36</text><text x="334.1" y="302" text-anchor="middle" style="fill:var(--text)">6</text><rect x="376.1" y="90.0" width="37.8" height="190.0" rx="4" style="fill:var(--accent)"><title>P(X = 7) = 6/36 ≈ 0,167</title></rect><text x="395.0" y="82.0" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--text)">6/36</text><text x="395.0" y="302" text-anchor="middle" style="fill:var(--text)">7</text><rect x="437.0" y="121.7" width="37.8" height="158.3" rx="4" style="fill:var(--muted)"><title>P(X = 8) = 5/36 ≈ 0,139</title></rect><text x="455.9" y="113.7" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">5/36</text><text x="455.9" y="302" text-anchor="middle" style="fill:var(--text)">8</text><rect x="497.9" y="153.3" width="37.8" height="126.7" rx="4" style="fill:var(--muted)"><title>P(X = 9) = 4/36 ≈ 0,111</title></rect><text x="516.8" y="145.3" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">4/36</text><text x="516.8" y="302" text-anchor="middle" style="fill:var(--text)">9</text><rect x="558.8" y="185.0" width="37.8" height="95.0" rx="4" style="fill:var(--muted)"><title>P(X = 10) = 3/36 ≈ 0,083</title></rect><text x="577.7" y="177.0" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">3/36</text><text x="577.7" y="302" text-anchor="middle" style="fill:var(--text)">10</text><rect x="619.8" y="216.7" width="37.8" height="63.3" rx="4" style="fill:var(--muted)"><title>P(X = 11) = 2/36 ≈ 0,056</title></rect><text x="638.6" y="208.7" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">2/36</text><text x="638.6" y="302" text-anchor="middle" style="fill:var(--text)">11</text><rect x="680.7" y="248.3" width="37.8" height="31.7" rx="4" style="fill:var(--muted)"><title>P(X = 12) = 1/36 ≈ 0,028</title></rect><text x="699.5" y="240.3" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--text2)">1/36</text><text x="699.5" y="302" text-anchor="middle" style="fill:var(--text)">12</text><line x1="60" x2="730.0" y1="280" y2="280" style="stroke:var(--axis)"/><text x="730.0" y="326" text-anchor="end" font-size="13" style="fill:var(--text2)">Valeur x de la somme</text></svg></div><figcaption>Calculé à partir des 36 issues équiprobables de deux dés · 11 valeurs<span class="hint"> · touche la figure pour l’agrandir</span></figcaption></figure>
+<p>La somme 7 est la plus probable (6 chances sur 36) ; 2 et 12 sont les plus rares (1 chance sur 36). Comme pour des fréquences, la somme de toutes les probabilités fait 1.</p>
+<p><strong>Discrète ou continue.</strong></p>
+<ul>
+<li><strong>Discrète</strong> : les valeurs sont isolées, on peut les compter (0, 1, 2…). Lois de Bernoulli, binomiale, Poisson.</li>
+<li><strong>Continue</strong> : toutes les valeurs d'un intervalle sont possibles (un temps, une taille). Lois uniforme, normale, khi-deux, Student, Fisher.</li>
+</ul>
+<h3 id="fonction-de-repartition-et-densite">Fonction de répartition et densité</h3>
+<p><strong>Fonction de répartition F(x) = P(X ≤ x)</strong> : la probabilité que X tombe <strong>en dessous</strong> de x (ou pile sur x). C'est l'escalier des fréquences cumulées, version probabilités. Avec les deux dés : F(4) = P(X ≤ 4) = (1 + 2 + 3) / 36 = 6/36 ≈ 0,17. F monte de 0 à 1 et ne redescend jamais.</p>
+<p><strong>Fonction de probabilité (cas discret)</strong> : f(x) = P(X = x), la probabilité de chaque valeur. C'est la hauteur des barres du graphique des dés.</p>
+<p><strong>Le problème des variables continues.</strong> Pour une variable continue, comme un temps d'attente, la probabilité d'une valeur exacte est nulle : la chance d'attendre exactement 3,000000… minutes vaut 0. On ne peut parler que d'intervalles, par exemple « entre 2 et 3 minutes ».</p>
+<p><strong>La densité f(x) (cas continu).</strong> Image : la probabilité est comme du sable étalé sur l'axe. La densité dit où le sable est épais, et la quantité de sable entre deux points, c'est-à-dire <strong>l'aire sous la courbe</strong>, est la probabilité.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02264;</mo><mi>X</mi><mo>&#x02264;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>x</mi></mrow></math></div></div>
+<p>Deux règles : la densité n'est jamais négative, et l'aire totale sous la courbe vaut 1 (100 % du sable). La densité est la dérivée de la fonction de répartition, f(x) = F′(x) ; dit autrement, F(x) est l'aire sous la densité à gauche de x. Retenir « probabilité = aire » suffit pour presque tout le cours.</p>
+<h3 id="esperance-variance-et-ecart-type-dune-variable-aleatoire">Espérance, variance et écart type d'une variable aléatoire</h3>
+<p>Ce sont la moyenne et l'écart type de la statistique descriptive, mais « en théorie » : ce qu'on obtiendrait en répétant l'expérience une infinité de fois.</p>
+<p><strong>Espérance E(X) = μ</strong> : la valeur moyenne qu'on obtiendrait en répétant l'expérience un très grand nombre de fois. C'est une moyenne pondérée par les probabilités.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BC;</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi></mrow></munder><msub><mi>x</mi><mi>i</mi></msub><mspace width="0.167em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div></div>
+<p>Exemple, un dé : E(X) = (1 + 2 + 3 + 4 + 5 + 6) × 1/6 = 3,5. On n'obtient jamais 3,5 sur un lancer, mais c'est la moyenne sur des milliers de lancers. Image : au casino, l'espérance de gain du joueur est négative ; il peut gagner une soirée, mais sur des milliers de parties il perd en moyenne.</p>
+<p>Pour une variable continue, la somme devient une intégrale, E(X) = ∫ x f(x) dx : même idée, avec une infinité de petites valeurs. Si la densité est symétrique autour d'une valeur, l'espérance est cette valeur.</p>
+<p><strong>Variance Var(X) = σ²</strong> : la moyenne des carrés des écarts à μ, pondérée par les probabilités. Elle mesure à quel point les résultats « sautent » autour de l'espérance. La seconde écriture se lit « moyenne des carrés moins carré de la moyenne », et c'est la plus pratique pour calculer.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi></mrow></munder><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mi>&#x003BC;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mspace width="0.167em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div></div>
+<p>Exemple, un dé : E(X²) = (1 + 4 + 9 + 16 + 25 + 36) / 6 = 91/6 ≈ 15,17, donc Var(X) = 15,17 − 3,5² ≈ 2,92.</p>
+<p><strong>Écart type σ = √Var(X)</strong> : comme en statistique descriptive, il ramène la dispersion dans l'unité de X. Pour un dé, σ ≈ 1,71.</p>
+<p><strong>Les règles de calcul</strong>, valables pour les variables discrètes et continues :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Règle</th>
+<th>Ce que ça veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E(a) = a et Var(a) = 0</td>
+<td>Une constante n'a rien d'aléatoire</td>
+</tr>
+<tr>
+<td>E(aX) = a E(X) et E(X + a) = E(X) + a</td>
+<td>Multiplier ou décaler toutes les valeurs fait pareil à la moyenne</td>
+</tr>
+<tr>
+<td>Var(X + a) = Var(X)</td>
+<td>Décaler toutes les valeurs ne change pas leur étalement</td>
+</tr>
+<tr>
+<td>Var(aX) = a² Var(X)</td>
+<td>Doubler les valeurs multiplie la variance par 4, et l'écart type par 2</td>
+</tr>
+<tr>
+<td>E(X + Y) = E(X) + E(Y)</td>
+<td>La moyenne d'une somme est la somme des moyennes, toujours</td>
+</tr>
+<tr>
+<td>E(XY) = E(X) E(Y)</td>
+<td>Seulement si X et Y sont indépendantes</td>
+</tr>
+<tr>
+<td>Var(X + Y) = Var(X) + Var(Y) + 2 Cov(X, Y)</td>
+<td>La covariance Cov mesure si X et Y varient dans le même sens</td>
+</tr>
+<tr>
+<td>Var(X + Y) = Var(X − Y) = Var(X) + Var(Y)</td>
+<td>Si X et Y sont indépendantes (Cov = 0)</td>
+</tr>
+</tbody>
+</table></div>
+<p>La dernière ligne surprend : quand on <strong>soustrait</strong> deux quantités incertaines, l'incertitude s'additionne quand même. Elle servira au chapitre 5 pour comparer deux moyennes.</p>
+<p>Vérification avec les deux dés, indépendants : E(somme) = 3,5 + 3,5 = 7 et Var(somme) = 2,92 + 2,92 ≈ 5,83.</p>
+<h3 id="lois-discretes-bernoulli-binomiale-poisson">Lois discrètes : Bernoulli, binomiale, Poisson</h3>
+<p><strong>Loi de Bernoulli de paramètre p</strong> : une seule épreuve à deux issues, succès (1) avec la probabilité p ou échec (0) avec la probabilité 1 − p. Pile ou face, réussi ou raté, défectueux ou non.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>p</mi><mo>&#x0002C;</mo></mrow></math></div><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo>&#x0002C;</mo></mrow></math></div><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>p</mi><mo>&#x0002C;</mo></mrow></math></div><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>p</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div></div>
+<p>Pourquoi E(X) = p ? X ne vaut que 0 ou 1, donc sa moyenne est la proportion de succès (outil n° 2 plus haut).</p>
+<p><strong>Loi binomiale B(n, p)</strong> : on répète n fois la même épreuve de Bernoulli, de façon indépendante, et X compte le nombre de succès. C'est la somme de n variables de Bernoulli.</p>
+<p>Exemple : un QCM de 10 questions à 4 choix, où tu réponds au hasard. Le nombre de bonnes réponses suit B(10 ; 0,25).</p>
+<ul>
+<li>E(X) = np = 10 × 0,25 = 2,5 : en moyenne 2,5 bonnes réponses.</li>
+<li>Var(X) = np(1 − p) = 10 × 0,25 × 0,75 = 1,875.</li>
+<li>P(X = 0) = 0,75¹⁰ ≈ 0,056 : environ 6 % de chances de n'avoir aucune bonne réponse.</li>
+<li>P(X ≥ 5) ≈ 0,078 : moins de 8 % de chances d'avoir la moyenne en répondant au hasard.</li>
+</ul>
+<p>La formule qui donne ces probabilités n'est pas écrite dans tes slides, mais elle est très utile :</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mspace width="0.167em" /><msup><mi>p</mi><mi>k</mi></msup><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>n</mi><mo>&#x02212;</mo><mi>k</mi></mrow></msup></mrow></math></div></div>
+<p>Lecture : le coefficient binomial compte de combien de façons on peut placer les k succès parmi les n essais, et pᵏ(1 − p)ⁿ⁻ᵏ est la probabilité de l'une de ces façons. Les formules E(X) = np et Var(X) = np(1 − p) viennent des règles de calcul : on additionne n fois l'espérance p et n fois la variance p(1 − p) de Bernoulli indépendantes. Dans le cours, la binomiale sert à estimer des proportions (chapitres 2 et 3).</p>
+<p><strong>Loi de Poisson P(λ)</strong> : elle compte des événements qui arrivent au hasard dans un temps ou un espace donné : clients qui arrivent à un guichet en 10 minutes, pannes par mois, fautes par page. λ (lambda) est le nombre moyen d'événements. Sa formule n'est pas dans les slides non plus, mais c'est elle que calcule dpois :</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003BB;</mi></mrow></msup><mspace width="0.167em" /><mfrac><mrow><msup><mi>&#x003BB;</mi><mi>k</mi></msup></mrow><mrow><mi>k</mi><mo>&#x00021;</mo></mrow></mfrac><mo>&#x0002C;</mo></mrow></math></div><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BB;</mi></mrow></math></div></div>
+<p>Exemple des slides, dpois(0:2, lambda=4) : s'il arrive en moyenne 4 clients en 10 minutes, P(X = 0) ≈ 0,018, P(X = 1) ≈ 0,073 et P(X = 2) ≈ 0,147. La probabilité qu'il en arrive au plus 2 est donc d'environ 0,24. Particularité à retenir : pour une loi de Poisson, espérance et variance sont égales.</p>
+<p>Les slides citent aussi la loi <strong>hypergéométrique</strong> : c'est la version de la binomiale quand on tire sans remise dans une petite population, si bien que les probabilités changent à chaque tirage.</p>
+<h3 id="loi-uniforme-et-loi-normale">Loi uniforme et loi normale</h3>
+<p><strong>Loi uniforme sur [a, b]</strong> : toutes les valeurs de l'intervalle ont la même chance, donc la densité est plate comme une table. Exemple : un bus passe toutes les 10 minutes et tu arrives à un moment au hasard ; ton attente suit une loi uniforme sur [0 ; 10].</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>b</mi><mo>&#x02212;</mo><mi>a</mi></mrow></mfrac><mtext>&#x000A0;sur&#x000A0;</mtext><mo stretchy="false">[</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo></mrow></math></div><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo></mrow></math></div><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>a</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mn>12</mn></mrow></mfrac></mrow></math></div></div>
+<p>Pour le bus : E(X) = 5 min, Var(X) = 100/12 ≈ 8,33 et σ ≈ 2,89 min. P(attente ≤ 3) = 3/10 = 0,3 : c'est l'aire d'un rectangle de largeur 3 et de hauteur 1/10. La fonction de répartition vaut F(x) = (x − a) / (b − a) sur [a, b].</p>
+<p><strong>Loi normale N(μ, σ)</strong> : la fameuse courbe en cloche, aussi appelée loi de Gauss ou de Laplace-Gauss. Elle décrit une grandeur qui résulte de beaucoup de petites causes qui s'additionnent : tailles, erreurs de mesure, notes d'un grand examen. Elle a deux réglages :</p>
+<ul>
+<li>μ, le centre de la cloche (l'espérance) ;</li>
+<li>σ, la largeur de la cloche (l'écart type).</li>
+</ul>
+<p>Attention à la notation de ton cours : N(μ, σ) avec l'<strong>écart type</strong> en second, comme dans pnorm(12, mean=10, sd=2) pour la loi N(10, 2).</p>
+<figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 760 410" role="img" aria-label="68,3 % des notes sont entre 10 et 14, et 95,4 % entre 8 et 16" font-size="14"><text x="20" y="30" font-size="19" font-weight="600" style="fill:var(--text)">68,3 % des notes sont entre 10 et 14, et 95,4 % entre 8 et 16</text><text x="20" y="54" style="fill:var(--text2)">Loi normale N(12 ; 2) : notes d’un examen sur 20</text><path d="M 220.0 330 L 220.0 302.9 L 224.2 300.1 L 228.5 297.1 L 232.8 293.9 L 237.0 290.4 L 241.2 286.7 L 245.5 282.9 L 249.7 278.7 L 254.0 274.4 L 258.2 269.8 L 262.5 265.1 L 266.8 260.1 L 271.0 254.9 L 275.2 249.6 L 279.5 244.1 L 283.8 238.4 L 288.0 232.6 L 292.2 226.8 L 296.5 220.8 L 300.8 214.8 L 305.0 208.7 L 309.2 202.6 L 313.5 196.6 L 317.8 190.6 L 322.0 184.8 L 326.2 179.0 L 330.5 173.5 L 334.7 168.1 L 339.0 162.9 L 343.2 158.1 L 347.5 153.5 L 351.8 149.3 L 356.0 145.4 L 360.3 141.9 L 364.5 138.8 L 368.8 136.2 L 373.0 134.0 L 377.2 132.2 L 381.5 131.0 L 385.8 130.2 L 390.0 130.0 L 394.2 130.2 L 398.5 131.0 L 402.8 132.2 L 407.0 134.0 L 411.2 136.2 L 415.5 138.8 L 419.7 141.9 L 424.0 145.4 L 428.2 149.3 L 432.5 153.5 L 436.8 158.1 L 441.0 162.9 L 445.3 168.1 L 449.5 173.5 L 453.8 179.0 L 458.0 184.8 L 462.2 190.6 L 466.5 196.6 L 470.8 202.6 L 475.0 208.7 L 479.2 214.8 L 483.5 220.8 L 487.8 226.8 L 492.0 232.6 L 496.2 238.4 L 500.5 244.1 L 504.7 249.6 L 509.0 254.9 L 513.2 260.1 L 517.5 265.1 L 521.8 269.8 L 526.0 274.4 L 530.2 278.7 L 534.5 282.9 L 538.8 286.7 L 543.0 290.4 L 547.2 293.9 L 551.5 297.1 L 555.8 300.1 L 560.0 302.9 L 560.0 330 Z" style="fill:var(--accent);fill-opacity:0.16"><title>95,4 % des valeurs entre 8 et 16</title></path><path d="M 305.0 330 L 305.0 208.7 L 309.2 202.6 L 313.5 196.6 L 317.8 190.6 L 322.0 184.8 L 326.2 179.0 L 330.5 173.5 L 334.7 168.1 L 339.0 162.9 L 343.2 158.1 L 347.5 153.5 L 351.8 149.3 L 356.0 145.4 L 360.3 141.9 L 364.5 138.8 L 368.8 136.2 L 373.0 134.0 L 377.2 132.2 L 381.5 131.0 L 385.8 130.2 L 390.0 130.0 L 394.2 130.2 L 398.5 131.0 L 402.8 132.2 L 407.0 134.0 L 411.2 136.2 L 415.5 138.8 L 419.7 141.9 L 424.0 145.4 L 428.2 149.3 L 432.5 153.5 L 436.8 158.1 L 441.0 162.9 L 445.3 168.1 L 449.5 173.5 L 453.8 179.0 L 458.0 184.8 L 462.2 190.6 L 466.5 196.6 L 470.8 202.6 L 475.0 208.7 L 475.0 330 Z" style="fill:var(--accent);fill-opacity:0.38"><title>68,3 % des valeurs entre 10 et 14</title></path><path d="M 50.0 329.9 L 54.2 329.9 L 58.5 329.9 L 62.7 329.9 L 67.0 329.9 L 71.2 329.8 L 75.5 329.8 L 79.8 329.7 L 84.0 329.7 L 88.3 329.6 L 92.5 329.6 L 96.7 329.5 L 101.0 329.4 L 105.2 329.3 L 109.5 329.1 L 113.8 329.0 L 118.0 328.8 L 122.3 328.6 L 126.5 328.4 L 130.8 328.1 L 135.0 327.8 L 139.2 327.4 L 143.5 327.0 L 147.8 326.6 L 152.0 326.0 L 156.2 325.4 L 160.5 324.8 L 164.8 324.0 L 169.0 323.2 L 173.2 322.3 L 177.5 321.2 L 181.7 320.1 L 186.0 318.8 L 190.2 317.4 L 194.5 315.8 L 198.8 314.1 L 203.0 312.2 L 207.2 310.2 L 211.5 307.9 L 215.8 305.5 L 220.0 302.9 L 224.2 300.1 L 228.5 297.1 L 232.8 293.9 L 237.0 290.4 L 241.2 286.7 L 245.5 282.9 L 249.7 278.7 L 254.0 274.4 L 258.2 269.8 L 262.5 265.1 L 266.8 260.1 L 271.0 254.9 L 275.2 249.6 L 279.5 244.1 L 283.8 238.4 L 288.0 232.6 L 292.2 226.8 L 296.5 220.8 L 300.8 214.8 L 305.0 208.7 L 309.2 202.6 L 313.5 196.6 L 317.8 190.6 L 322.0 184.8 L 326.2 179.0 L 330.5 173.5 L 334.7 168.1 L 339.0 162.9 L 343.2 158.1 L 347.5 153.5 L 351.8 149.3 L 356.0 145.4 L 360.3 141.9 L 364.5 138.8 L 368.8 136.2 L 373.0 134.0 L 377.2 132.2 L 381.5 131.0 L 385.8 130.2 L 390.0 130.0 L 394.2 130.2 L 398.5 131.0 L 402.8 132.2 L 407.0 134.0 L 411.2 136.2 L 415.5 138.8 L 419.7 141.9 L 424.0 145.4 L 428.2 149.3 L 432.5 153.5 L 436.8 158.1 L 441.0 162.9 L 445.3 168.1 L 449.5 173.5 L 453.8 179.0 L 458.0 184.8 L 462.2 190.6 L 466.5 196.6 L 470.8 202.6 L 475.0 208.7 L 479.2 214.8 L 483.5 220.8 L 487.8 226.8 L 492.0 232.6 L 496.2 238.4 L 500.5 244.1 L 504.7 249.6 L 509.0 254.9 L 513.2 260.1 L 517.5 265.1 L 521.8 269.8 L 526.0 274.4 L 530.2 278.7 L 534.5 282.9 L 538.8 286.7 L 543.0 290.4 L 547.2 293.9 L 551.5 297.1 L 555.8 300.1 L 560.0 302.9 L 564.3 305.5 L 568.5 307.9 L 572.8 310.2 L 577.0 312.2 L 581.2 314.1 L 585.5 315.8 L 589.8 317.4 L 594.0 318.8 L 598.2 320.1 L 602.5 321.2 L 606.8 322.3 L 611.0 323.2 L 615.2 324.0 L 619.5 324.8 L 623.8 325.4 L 628.0 326.0 L 632.2 326.6 L 636.5 327.0 L 640.7 327.4 L 645.0 327.8 L 649.3 328.1 L 653.5 328.4 L 657.8 328.6 L 662.0 328.8 L 666.2 329.0 L 670.5 329.1 L 674.8 329.3 L 679.0 329.4 L 683.2 329.5 L 687.5 329.6 L 691.8 329.6 L 696.0 329.7 L 700.2 329.7 L 704.5 329.8 L 708.8 329.8 L 713.0 329.9 L 717.2 329.9 L 721.5 329.9 L 725.7 329.9 L 730.0 329.9" style="fill:none;stroke:var(--accent);stroke-width:2.5"/><line x1="220.0" x2="220.0" y1="84" y2="330" style="stroke:var(--grid)" stroke-dasharray="4 4"/><line x1="560.0" x2="560.0" y1="84" y2="330" style="stroke:var(--grid)" stroke-dasharray="4 4"/><path d="M 220.0 90 V 84 H 560.0 V 90" style="fill:none;stroke:var(--axis);stroke-width:1.25"/><text x="390.0" y="77" text-anchor="middle" font-weight="600" style="fill:var(--text)">95,4 % des valeurs</text><line x1="305.0" x2="305.0" y1="112" y2="330" style="stroke:var(--grid)" stroke-dasharray="4 4"/><line x1="475.0" x2="475.0" y1="112" y2="330" style="stroke:var(--grid)" stroke-dasharray="4 4"/><path d="M 305.0 118 V 112 H 475.0 V 118" style="fill:none;stroke:var(--axis);stroke-width:1.25"/><text x="390.0" y="105" text-anchor="middle" font-weight="600" style="fill:var(--text)">68,3 % des valeurs</text><line x1="50.0" x2="730.0" y1="330" y2="330" style="stroke:var(--axis)"/><line x1="50.0" x2="50.0" y1="330" y2="336" style="stroke:var(--axis)"/><text x="50.0" y="354" text-anchor="middle" style="fill:var(--text)">4</text><line x1="135.0" x2="135.0" y1="330" y2="336" style="stroke:var(--axis)"/><text x="135.0" y="354" text-anchor="middle" style="fill:var(--text)">6</text><line x1="220.0" x2="220.0" y1="330" y2="336" style="stroke:var(--axis)"/><text x="220.0" y="354" text-anchor="middle" style="fill:var(--text)">8</text><text x="220.0" y="374" text-anchor="middle" font-size="13" style="fill:var(--text2)">μ − 2σ</text><line x1="305.0" x2="305.0" y1="330" y2="336" style="stroke:var(--axis)"/><text x="305.0" y="354" text-anchor="middle" style="fill:var(--text)">10</text><text x="305.0" y="374" text-anchor="middle" font-size="13" style="fill:var(--text2)">μ − σ</text><line x1="390.0" x2="390.0" y1="330" y2="336" style="stroke:var(--axis)"/><text x="390.0" y="354" text-anchor="middle" style="fill:var(--text)">12</text><text x="390.0" y="374" text-anchor="middle" font-size="13" style="fill:var(--text2)">μ</text><line x1="475.0" x2="475.0" y1="330" y2="336" style="stroke:var(--axis)"/><text x="475.0" y="354" text-anchor="middle" style="fill:var(--text)">14</text><text x="475.0" y="374" text-anchor="middle" font-size="13" style="fill:var(--text2)">μ + σ</text><line x1="560.0" x2="560.0" y1="330" y2="336" style="stroke:var(--axis)"/><text x="560.0" y="354" text-anchor="middle" style="fill:var(--text)">16</text><text x="560.0" y="374" text-anchor="middle" font-size="13" style="fill:var(--text2)">μ + 2σ</text><line x1="645.0" x2="645.0" y1="330" y2="336" style="stroke:var(--axis)"/><text x="645.0" y="354" text-anchor="middle" style="fill:var(--text)">18</text><line x1="730.0" x2="730.0" y1="330" y2="336" style="stroke:var(--axis)"/><text x="730.0" y="354" text-anchor="middle" style="fill:var(--text)">20</text><text x="730.0" y="400" text-anchor="end" font-size="13" style="fill:var(--text2)">Note sur 20</text></svg></div><figcaption>Exemple : notes ~ N(12 ; 2) · pourcentages tirés des slides (68,3 % et 95,4 %)<span class="hint"> · touche la figure pour l’agrandir</span></figcaption></figure>
+<p>La règle à connaître par cœur :</p>
+<ul>
+<li>68,3 % des valeurs sont entre μ − σ et μ + σ ;</li>
+<li>95,4 % sont entre μ − 2σ et μ + 2σ ;</li>
+<li>99,7 % sont entre μ − 3σ et μ + 3σ.</li>
+</ul>
+<p>La densité est donnée dans les slides ; inutile de l'apprendre pour calculer, car on ne l'intègre jamais à la main : on utilise la table.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003C3;</mi><msqrt><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msqrt></mrow></mfrac><mspace width="0.278em" /><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow></math></div></div>
+<p><strong>Loi normale centrée réduite N(0, 1)</strong> : la normale avec μ = 0 et σ = 1, notée Z. C'est la seule qui a une table, et la table donne Φ(z) = P(Z ≤ z), l'aire à gauche de z. Pour n'importe quelle normale, on se ramène à Z en centrant-réduisant (outil n° 1) :</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>X</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow><mrow><mi>&#x003C3;</mi></mrow></mfrac><mi>&#x0007E;</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>On cherche</th>
+<th>On calcule</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(Z ≤ z)</td>
+<td>Φ(z)</td>
+<td>Lecture directe : l'aire à gauche</td>
+</tr>
+<tr>
+<td>P(Z ≥ z)</td>
+<td>1 − Φ(z)</td>
+<td>L'aire totale vaut 1</td>
+</tr>
+<tr>
+<td>P(z₁ ≤ Z ≤ z₂)</td>
+<td>Φ(z₂) − Φ(z₁)</td>
+<td>L'aire à gauche de z₂ moins l'aire à gauche de z₁</td>
+</tr>
+<tr>
+<td>P(Z ≤ −z)</td>
+<td>1 − Φ(z)</td>
+<td>La cloche est symétrique</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exemple complet : les notes d'un examen suivent N(12, 2). Quelle part des étudiants a au plus 15 ?</p>
+<ol>
+<li>On centre-réduit : z = (15 − 12) / 2 = 1,5.</li>
+<li>On lit la table : Φ(1,5) ≈ 0,9332.</li>
+<li>Conclusion : environ 93 % des étudiants ont au plus 15, donc environ 7 % ont plus de 15.</li>
+</ol>
+<p>De même, P(note &gt; 16) = 1 − Φ(2) = 1 − 0,9772 ≈ 0,023, soit environ 2 %.</p>
+<p>Valeur à retenir pour la suite : P(−1,96 ≤ Z ≤ 1,96) = 0,95. Ce 1,96 reviendra dans tous les intervalles de confiance à 95 % du chapitre 3.</p>
+<h3 id="khi-deux-student-fisher-les-lois-fabriquees-a-partir-de-la-normale">Khi-deux, Student, Fisher : les lois fabriquées à partir de la normale</h3>
+<p>Ces trois lois ne décrivent pas directement des données : ce sont des outils pour les chapitres suivants. Chacune est « fabriquée » à partir de lois normales, comme un plat à partir d'ingrédients. Leur paramètre s'appelle le <strong>degré de liberté</strong> (ddl) : en gros, le nombre de valeurs indépendantes qui entrent dans la recette.</p>
+<p><strong>Khi-deux χ²(k).</strong> La recette : prendre k variables N(0, 1) indépendantes, les mettre au carré et les additionner.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>X</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><msubsup><mi>Z</mi><mi>i</mi><mn>2</mn></msubsup><mi>&#x0007E;</mi><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div></div>
+<p>Si les normales ne sont pas centrées réduites, on les centre-réduit d'abord, comme dans la note de tes slides. Comme c'est une somme de carrés, un khi-deux est toujours positif, et sa courbe a une bosse à gauche et une longue queue à droite. À quoi il sert : une variance est une somme de carrés d'écarts, donc le khi-deux sert pour les variances, et pour comparer des effectifs observés et attendus (test du khi-deux, chapitres 6 et 7).</p>
+<p><strong>Student T(k).</strong> La recette : une N(0, 1) divisée par la racine d'un khi-deux divisé par ses ddl, les deux étant indépendants.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>Z</mi></mrow><mrow><msqrt><mrow><mi>U</mi><mo>&#x0002F;</mo><mi>k</mi></mrow></msqrt></mrow></mfrac><mi>&#x0007E;</mi><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div></div>
+<p>Elle ressemble à la cloche N(0, 1), centrée en 0 (E = 0), mais avec des queues plus épaisses : les valeurs éloignées du centre y sont plus probables. Sa variance vaut k / (k − 2) pour k &gt; 2, et plus k est grand, plus elle ressemble à la normale. À quoi elle sert : quand on ne connaît pas l'écart type σ de la population et qu'on l'estime avec l'échantillon, on ajoute de l'incertitude, et la loi de Student en tient compte (chapitres 3 et 4). Avec 5 ddl, la valeur à utiliser pour 95 % est 2,571 au lieu de 1,96 : l'intervalle est plus large, donc plus prudent. Sous Excel : =LOI.STUDENT.INVERSE(α ; ddl).</p>
+<p><strong>Fisher F(k₁, k₂).</strong> La recette : le rapport de deux khi-deux indépendants, chacun divisé par ses ddl.</p>
+<div class="math-block"><div class="math-item"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>&#x0002F;</mo><msub><mi>k</mi><mn>1</mn></msub></mrow><mrow><msub><mi>U</mi><mn>2</mn></msub><mo>&#x0002F;</mo><msub><mi>k</mi><mn>2</mn></msub></mrow></mfrac><mi>&#x0007E;</mi><mi>F</mi><mo stretchy="false">&#x00028;</mo><msub><mi>k</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>k</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div></div>
+<p>Elle est toujours positive. Comme un khi-deux représente une variance, F compare deux variances : un F proche de 1 veut dire que les deux variances se ressemblent. À quoi elle sert : le test d'égalité de deux variances (chapitre 5) et l'ANOVA (chapitre 6, rapport inter / intra). Attention, l'ordre compte : F(k₁, k₂) ≠ F(k₂, k₁). Sous Excel : =INVERSE.LOI.F(0,05 ; k₁ ; k₂).</p>
+<h3 id="approximations-quand-remplacer-une-loi-par-une-autre">Approximations : quand remplacer une loi par une autre</h3>
+<p>Certaines lois sont pénibles à calculer quand n est grand, par exemple la binomiale avec n = 100. Dans certains cas, une autre loi donne presque le même résultat, beaucoup plus facilement.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approximation</th>
+<th>Quand (règle des slides)</th>
+<th>Par quelle loi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binomiale → Poisson</td>
+<td>n ≥ 30, p ≤ 0,1 et np ≤ 10 : beaucoup d'essais, succès rare</td>
+<td>P(λ) avec λ = np</td>
+</tr>
+<tr>
+<td>Binomiale → normale</td>
+<td>n ≥ 30, np ≥ 5 et n(1 − p) ≥ 5 : beaucoup d'essais, p ni trop près de 0 ni de 1</td>
+<td>N(np ; √(np(1 − p)))</td>
+</tr>
+</tbody>
+</table></div>
+<p>L'idée : on garde la même espérance (et, pour la normale, le même écart type), et on change seulement la forme de la loi.</p>
+<p><strong>Exemple avec Poisson.</strong> Un lot de 100 pièces contient en moyenne 3 % de pièces défectueuses. Le nombre de pièces défectueuses suit B(100 ; 0,03), qu'on peut remplacer par P(3). Probabilité de n'avoir aucune pièce défectueuse : 0,97¹⁰⁰ ≈ 0,048 avec la binomiale, e⁻³ ≈ 0,050 avec Poisson. C'est presque pareil.</p>
+<p><strong>Exemple avec la normale.</strong> On lance 100 fois une pièce : le nombre de piles suit B(100 ; 0,5). Comme np = 50 ≥ 5 et n(1 − p) = 50 ≥ 5, on peut le remplacer par N(50 ; 5), car √(100 × 0,5 × 0,5) = 5. Avec la règle des 95 %, on obtient donc entre 40 et 60 piles environ 95 % du temps (le calcul exact donne 96,5 %).</p>
+<p>Pourquoi la binomiale finit par ressembler à une cloche : c'est une somme de beaucoup de petites Bernoulli indépendantes, et une somme de beaucoup de petits morceaux de hasard tend toujours vers une cloche. C'est l'idée du théorème central limite, la vedette du chapitre 2.</p>
+<h3 id="la-carte-des-lois">La carte des lois</h3>
+<figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 760 600" role="img" aria-label="Presque toutes les lois du chapitre viennent de Bernoulli ou de la normale" font-size="12"><defs><marker id="lois-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--axis)"/></marker></defs><text x="24" y="34" font-size="16" font-weight="600" style="fill:var(--text)">Presque toutes les lois du chapitre viennent de Bernoulli ou de la normale</text><text x="24" y="56" font-size="12.5" style="fill:var(--text2)">Une flèche se lit « on obtient cette loi à partir de celle-ci »</text><rect x="16" y="80" width="200" height="366" rx="8" style="fill:none;stroke:var(--grid);stroke-width:1.25"/><text x="32" y="102" font-size="13" font-weight="600" style="fill:var(--text2)">Lois discrètes</text><rect x="272" y="80" width="472" height="494" rx="8" style="fill:none;stroke:var(--grid);stroke-width:1.25"/><text x="288" y="102" font-size="13" font-weight="600" style="fill:var(--text2)">Lois continues</text><g style="fill:none;stroke:var(--axis);stroke-width:1.25"><path d="M116 172V240" marker-end="url(#lois-arrow)"/><path d="M116 300V368" marker-end="url(#lois-arrow)"/><path d="M200 270H288" marker-end="url(#lois-arrow)"/><path d="M456 270H556" marker-end="url(#lois-arrow)"/><path d="M640 300V368" marker-end="url(#lois-arrow)"/><path d="M600 300V334H372V368" marker-end="url(#lois-arrow)"/><path d="M556 398H456" marker-end="url(#lois-arrow)"/><path d="M640 428V496" marker-end="url(#lois-arrow)"/></g><rect x="32" y="112" width="168" height="60" rx="8" style="fill:var(--accent);fill-opacity:0.12;stroke:var(--accent);stroke-width:2"/><text x="116" y="138" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Bernoulli (p)</text><text x="116" y="158" text-anchor="middle" style="fill:var(--text2)">1 essai : 0 ou 1</text><rect x="32" y="240" width="168" height="60" rx="8" style="fill:none;stroke:var(--axis);stroke-width:1.25"/><text x="116" y="266" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Binomiale B(n, p)</text><text x="116" y="286" text-anchor="middle" style="fill:var(--text2)">succès sur n essais</text><rect x="32" y="368" width="168" height="60" rx="8" style="fill:none;stroke:var(--axis);stroke-width:1.25"/><text x="116" y="394" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Poisson P(λ)</text><text x="116" y="414" text-anchor="middle" style="fill:var(--text2)">événements rares</text><rect x="288" y="112" width="168" height="60" rx="8" style="fill:none;stroke:var(--axis);stroke-width:1.25"/><text x="372" y="138" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Uniforme [a, b]</text><text x="372" y="158" text-anchor="middle" style="fill:var(--text2)">loi à part, plate</text><rect x="288" y="240" width="168" height="60" rx="8" style="fill:var(--accent);fill-opacity:0.12;stroke:var(--accent);stroke-width:2"/><text x="372" y="266" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Normale N(μ, σ)</text><text x="372" y="286" text-anchor="middle" style="fill:var(--text2)">la cloche, partout</text><rect x="556" y="240" width="168" height="60" rx="8" style="fill:none;stroke:var(--axis);stroke-width:1.25"/><text x="640" y="266" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Normale N(0, 1)</text><text x="640" y="286" text-anchor="middle" style="fill:var(--text2)">la loi Z de la table</text><rect x="556" y="368" width="168" height="60" rx="8" style="fill:none;stroke:var(--axis);stroke-width:1.25"/><text x="640" y="394" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Khi-deux χ²(k)</text><text x="640" y="414" text-anchor="middle" style="fill:var(--text2)">variances, test du χ²</text><rect x="288" y="368" width="168" height="60" rx="8" style="fill:none;stroke:var(--axis);stroke-width:1.25"/><text x="372" y="394" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Student T(k)</text><text x="372" y="414" text-anchor="middle" style="fill:var(--text2)">moyenne, σ inconnu</text><rect x="556" y="496" width="168" height="60" rx="8" style="fill:none;stroke:var(--axis);stroke-width:1.25"/><text x="640" y="522" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Fisher F(k₁, k₂)</text><text x="640" y="542" text-anchor="middle" style="fill:var(--text2)">2 variances, ANOVA</text><text x="124" y="210" text-anchor="start" font-size="11.5" style="fill:var(--text2)">somme de n</text><text x="124" y="330" font-size="11.5" style="fill:var(--text2)"><tspan x="124">n grand,</tspan><tspan x="124" dy="15">p petit</tspan></text><text x="244" y="262" text-anchor="middle" font-size="11.5" style="fill:var(--text2)">n grand</text><text x="506" y="262" text-anchor="middle" font-size="11.5" style="fill:var(--text2)">centrer-réduire</text><text x="648" y="330" font-size="11.5" style="fill:var(--text2)"><tspan x="648">somme de</tspan><tspan x="648" dy="15">k carrés</tspan></text><text x="486" y="326" text-anchor="middle" font-size="11.5" style="fill:var(--text2)">au numérateur</text><text x="506" y="390" text-anchor="middle" font-size="11" style="fill:var(--text2)">au dénominateur</text><text x="648" y="458" font-size="11.5" style="fill:var(--text2)"><tspan x="648">rapport de</tspan><tspan x="648" dy="15">deux χ²</tspan></text></svg></div><figcaption>Lois du chapitre 1 · 9 lois, 8 liens<span class="hint"> · touche la figure pour l’agrandir</span></figcaption></figure>
+<p>À gauche, les lois discrètes partent de Bernoulli ; à droite, les lois continues partent de la normale. La flèche entre les deux familles est l'approximation de la binomiale par la normale, et les trois lois du bas (khi-deux, Student, Fisher) sont des recettes à base de N(0, 1).</p>
+<footer>D’après les slides du cours de statistique inférentielle (introduction et chapitre 1).</footer>
+</main>
+<a class="top-link" href="#top" aria-label="Revenir en haut">↑</a>
+<script>document.querySelectorAll("figure.fig .svg-wrap").forEach(function(w){w.addEventListener("click",function(){w.parentNode.classList.toggle("zoom");});});</script>
+</body>
+</html>

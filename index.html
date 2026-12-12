@@ -1,15 +1,147 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mon site GitHub Pages</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stat Lab — apprendre la statistique inférentielle en jouant</title>
+<meta name="description" content="Jeux d'apprentissage et fiches pour comprendre la statistique inférentielle : lois de probabilité, échantillonnage, estimation.">
+<meta name="theme-color" content="#0b1020">
+<style>
+:root{
+  --bg:#0b1020;--bg2:#121935;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);
+  --ink:#eef1ff;--mut:#a9b2d6;--a:#7c5cff;--b:#22d3ee;--c:#ff7ab6;--glow:rgba(124,92,255,.35);
+}
+:root[data-theme=light]{
+  --bg:#f5f6ff;--bg2:#e9ecff;--card:rgba(255,255,255,.75);--line:rgba(30,40,100,.14);
+  --ink:#141a3a;--mut:#4d5683;--glow:rgba(124,92,255,.22);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:auto}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(60rem 40rem at 15% -10%,var(--glow),transparent 60%),
+             radial-gradient(50rem 36rem at 95% 10%,rgba(34,211,238,.18),transparent 60%),
+             radial-gradient(46rem 34rem at 50% 110%,rgba(255,122,182,.16),transparent 60%),var(--bg)}
+.sym{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sym span{position:absolute;font-family:Georgia,serif;color:var(--mut);opacity:.14;font-size:2.2rem;animation:fl 18s linear infinite}
+@keyframes fl{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.sym span{animation:none;transform:translateY(40vh)}}
+header.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:18px 20px}
+.logo{font-weight:800;letter-spacing:.02em;display:flex;gap:10px;align-items:center}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-style:normal;color:#fff;font-size:.95rem}
+button.theme{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.9rem;backdrop-filter:blur(8px)}
+button.theme:hover{border-color:var(--a)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:56px 0 40px}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--mut);backdrop-filter:blur(8px)}
+h1{font-size:clamp(2.2rem,6.5vw,4.4rem);line-height:1.05;margin:18px 0 14px;font-weight:850;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:200% center}}
+@media (prefers-reduced-motion:reduce){h1 em{animation:none}}
+.hero p.lead{max-width:640px;margin:0 auto 26px;color:var(--mut);font-size:1.1rem}
+.cta{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:#fff;font-weight:700;padding:13px 24px;border-radius:14px;background:linear-gradient(135deg,var(--a),#5b8cff);box-shadow:0 10px 30px var(--glow);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-left:10px}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:34px 0 8px}
+.stat{min-width:130px;padding:14px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:1.7rem}
+.stat span{color:var(--mut);font-size:.85rem}
+h2{font-size:1.5rem;margin:48px 0 18px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+a.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+a.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--g1),var(--g2));opacity:.10;transition:opacity .25s;z-index:-1}
+a.card:hover,a.card:focus-visible{transform:translateY(-5px);border-color:var(--g1);box-shadow:0 18px 44px var(--glow);outline:none}
+a.card:hover::before{opacity:.2}
+.ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 8px 22px var(--glow)}
+.card h3{font-size:1.3rem}
+.card p{color:var(--mut);font-size:.96rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{font-size:.75rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.go{margin-top:auto;font-weight:700;color:var(--g1)}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:s}
+.step{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);counter-increment:s}
+.step::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:800;margin-bottom:8px}
+.step p{color:var(--mut);font-size:.93rem}
+footer{margin-top:60px;padding:26px 20px 40px;text-align:center;color:var(--mut);font-size:.88rem;border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+@media (max-width:520px){.cta.ghost{margin:10px 0 0}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Bienvenue 👋</h1>
-    <p>Ce site est hébergé avec GitHub Pages.</p>
-  </main>
+<div class="sym" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="logo"><i>σ</i> Stat Lab</div>
+  <button class="theme" id="theme" type="button" aria-label="Changer de thème">🌙 Thème</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">📊 Statistique inférentielle · Master Cybersécurité</span>
+    <h1>Comprendre la stat,<br><em>en jouant.</em></h1>
+    <p class="lead">Des jeux et des fiches pour comprendre ce qui se passe vraiment derrière les formules : lois de probabilité, échantillonnage, estimation. De zéro à héros.</p>
+    <a class="cta" href="#jeux">▶ Commencer</a><a class="cta ghost" href="#parcours">Par où débuter ?</a>
+    <div class="stats">
+      <div class="stat"><b>24</b><span>niveaux</span></div>
+      <div class="stat"><b>2</b><span>jeux</span></div>
+      <div class="stat"><b>1</b><span>fiche de cours</span></div>
+      <div class="stat"><b>0</b><span>installation</span></div>
+    </div>
+  </section>
+
+  <h2 id="jeux">Les jeux</h2>
+  <div class="grid">
+    <a class="card" style="--g1:#7c5cff;--g2:#22d3ee" href="games/stats-hero.html">
+      <div class="ico">🦸</div>
+      <h3>Stats Hero</h3>
+      <p>L'aventure complète en 24 niveaux : des bases de la statistique descriptive jusqu'à l'estimation, avec un boss final.</p>
+      <div class="tags"><span>Bases</span><span>Lois usuelles</span><span>Échantillonnage</span><span>Estimation</span></div>
+      <span class="go">Jouer →</span>
+    </a>
+    <a class="card" style="--g1:#ff7ab6;--g2:#ffb347" href="games/mission-serie1.html">
+      <div class="ico">🎯</div>
+      <h3>Mission Série 1</h3>
+      <p>Le TD de la série 1 résolu pas à pas : loi normale, binomiale et approximations, échantillonnage, puis le boss final.</p>
+      <div class="tags"><span>Loi normale</span><span>Binomiale</span><span>Approximation</span><span>TD</span></div>
+      <span class="go">Jouer →</span>
+    </a>
+  </div>
+
+  <h2>La fiche</h2>
+  <div class="grid">
+    <a class="card" style="--g1:#22d3ee;--g2:#34d399" href="fiche/statistique-bases-chapitre-1.html">
+      <div class="ico">📘</div>
+      <h3>Les bases et le chapitre 1, expliqués simplement</h3>
+      <p>Tous les concepts de statistique descriptive, puis le chapitre 1 sur les lois de probabilité usuelles. L'idée avant la formule, avec des figures.</p>
+      <div class="tags"><span>Descriptive</span><span>Lois de probabilité</span><span>Figures</span></div>
+      <span class="go">Lire →</span>
+    </a>
+  </div>
+
+  <h2 id="parcours">Par où commencer ?</h2>
+  <div class="steps">
+    <div class="step"><h3>Lis la fiche</h3><p>Une dizaine de minutes pour avoir les idées en tête avant de jouer.</p></div>
+    <div class="step"><h3>Joue à Stats Hero</h3><p>Chaque niveau teste une notion. Rate, recommence, comprends.</p></div>
+    <div class="step"><h3>Attaque la Mission Série 1</h3><p>Applique tout sur le vrai TD, avec la méthode pas à pas.</p></div>
+  </div>
+</main>
+
+<footer>Fait pour réviser sans stress · Tout fonctionne dans le navigateur, y compris sur téléphone.</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  var saved=null;try{saved=localStorage.getItem('statlab-theme')}catch(e){}
+  var dark=saved?saved==='dark':!(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);
+  function apply(){root.dataset.theme=dark?'dark':'light';btn.textContent=dark?'☀️ Clair':'🌙 Sombre'}
+  btn.onclick=function(){dark=!dark;apply();try{localStorage.setItem('statlab-theme',dark?'dark':'light')}catch(e){}};
+  apply();
+  var s=['μ','σ','Σ','π','χ²','√n','x̄','P(X)','∫','α','λ','t','z','ρ'],box=document.querySelector('.sym');
+  for(var i=0;i<16;i++){var e=document.createElement('span');e.textContent=s[i%s.length];
+    e.style.left=(Math.random()*96)+'%';e.style.fontSize=(1.3+Math.random()*2.4)+'rem';
+    e.style.animationDuration=(16+Math.random()*18)+'s';e.style.animationDelay=(-Math.random()*30)+'s';box.appendChild(e)}
+})();
+</script>
 </body>
 </html>
