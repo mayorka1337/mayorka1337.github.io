@@ -15,7 +15,7 @@
   if (window.SX_DISABLE || window.__sxLoaded) return;
   window.__sxLoaded = true;
 
-  var IDX_V = '309cbd3c9b';
+  var IDX_V = 'ee4b3cf832';
   var SCRIPT = document.currentScript || document.querySelector('script[src*="assets/search.js"]');
   if (!SCRIPT || !SCRIPT.src) return;
   var ROOT = new URL('..', SCRIPT.src).href;
