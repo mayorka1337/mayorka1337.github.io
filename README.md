@@ -3,7 +3,7 @@
 Site GitHub Pages : jeux et fiche pour apprendre la statistique inférentielle.
 
 - `index.html` : page d'accueil
-- `games/stats-hero.html` : jeu en 24 niveaux
+- `games/stats-hero.html` : jeu en 43 niveaux (bases et chapitres 1 à 7 du cours)
 - `games/mission-serie1.html` : TD série 1 en jeu
 - `fiche/statistique-bases-chapitre-1.html` : fiche de cours
 - `ia-ml/` : IA & ML Hero, le cours IA & Machine Learning
