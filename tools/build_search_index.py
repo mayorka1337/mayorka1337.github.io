@@ -37,6 +37,7 @@ COURSES = {"stat": "Stat Lab", "iaml": "IA & ML"}
 NAMES = {
     "games/stats-hero.html": "Stats Hero",
     "games/mission-serie1.html": "Mission Série 1",
+    "games/mission-serie2.html": "Mission Série 2",
     "fiche/statistique-bases-chapitre-1.html": "Fiche Stat",
     "ia-ml/jeu.html": "IA & ML Hero",
     "ia-ml/missions.html": "Missions TD",
